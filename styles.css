@@ -98,14 +98,32 @@ main.index { padding-top: 2.5rem; }
 .affiliation strong { display: block; font-weight: 600; color: var(--navy); text-wrap: balance; }
 .focus { margin-block: 1.15rem 1.4rem; font-size: 1.04rem; line-height: 1.62; text-wrap: pretty; }
 .portrait { position: relative; overflow: hidden; min-height: 27rem; }
-.portrait img {
-  display: block;
+/* Combine the 960px original with 112px of extra chalkboard on its left. */
+.portrait-frame {
+  --focus-y: 38%;
   position: absolute;
-  inset: 0;
-  width: 100%;
+  left: 50%;
+  top: var(--focus-y);
+  transform: translate(-50%, calc(-1 * var(--focus-y)));
+  min-width: 100%;
+  min-height: 100%;
+  aspect-ratio: 1072 / 1280;
+}
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(145 / 1072 * 100%);
+  background: url("portrait-edge.webp") center / 100% 100% no-repeat;
+  filter: brightness(.95) contrast(1.03);
+}
+.portrait img {
+  position: absolute;
+  right: 0;
+  width: calc(960 / 1072 * 100%);
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 41%;
+  mask-image: linear-gradient(to right, transparent, black 3.3%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 3.3%);
 }
 .actions { gap: .65rem; }
 .button, .email, .luke-page-heading a, .luke-video-link, .footer-inner a, summary {
@@ -230,8 +248,8 @@ footer { border-top: 1px solid var(--border); background: #eef2fa; }
 @media (max-width: 800px) {
   .wrap { width: min(100% - 2rem, 650px); }
   .profile, .research-grid, .luke-community-grid, .index .luke-papers, .more-links { grid-template-columns: 1fr; }
-  .portrait { min-height: 0; aspect-ratio: 1.36; }
-  .portrait img { object-position: 50% 36%; }
+  .portrait { min-height: 0; aspect-ratio: 1.2; }
+  .portrait-frame { --focus-y: 32%; }
   .about-body { grid-template-columns: 1fr; }
   .diagram { display: none; }
   .masthead { justify-content: center; gap: .45rem; }
@@ -256,7 +274,7 @@ footer { border-top: 1px solid var(--border); background: #eef2fa; }
   .actions .button { justify-content: center; font-size: .95rem; min-height: 44px; }
   .actions .primary { grid-column: 1/-1; }
   .portrait { aspect-ratio: 1.12; }
-  .portrait img { object-position: 50% 40%; }
+  .portrait-frame { --focus-y: 35%; }
   .about, .luke-selected-papers { margin-top: 1.7rem; }
   .luke-papers li { grid-template-columns: 1fr; gap: .22rem; }
   .luke-page-heading { gap: .42rem; }
