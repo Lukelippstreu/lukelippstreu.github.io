@@ -159,7 +159,7 @@ main.index { padding-top: 2.5rem; }
 }
 .diagram { display: block; width: 100%; border-radius: 12px; background: #f2f6fc; }
 .about-body p + p { margin-top: .72rem; }
-.topics { margin-top: .95rem; gap: .46rem; }
+.topics { margin-top: .95rem; gap: .46rem; max-width: 32rem; }
 .topics a {
   display: inline-block;
   color: var(--blue);
