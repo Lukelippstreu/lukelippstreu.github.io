@@ -215,6 +215,7 @@ main.index { padding-top: 2.5rem; }
 .luke-papers h2 a, .luke-papers h3 a { color: inherit; }
 .luke-year, .luke-talks time { line-height: 1.6; padding-top: .1rem; }
 .index .luke-papers li { display: block; }
+.index .luke-papers > li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .index .luke-year { display: none; }
 .luke-authors, .luke-talk-meta, .luke-service-meta { font-size: .94rem; margin-top: .32rem; }
 .luke-authors strong { font-weight: 600; color: var(--navy); }
